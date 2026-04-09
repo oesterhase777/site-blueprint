@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "site-blueprint"
+version = "1.0.0"
+description = "AI-ready website crawler - extract complete site blueprints for rebuilding with Claude, v0.dev, and other AI tools"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "felge" }]
+keywords = ["crawler", "scraper", "website", "blueprint", "ai", "wordpress"]
+
+dependencies = [
+    "httpx[http2]>=0.27",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "cssutils>=2.9",
+    "markdownify>=0.13",
+    "click>=8.1",
+    "pydantic>=2.5",
+    "aiofiles>=23.0",
+    "tqdm>=4.66",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+site-blueprint = "site_blueprint.cli:main"
+
+[project.urls]
+Repository = "https://github.com/felge/site-blueprint"
